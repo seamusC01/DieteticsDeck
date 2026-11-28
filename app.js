@@ -440,12 +440,20 @@ function renderCard(){
   $("card-id").textContent="CARD "+c.id;
   $("card-question").textContent=c.q;
 
-  const referenceHtml = c.reference ? `
+  const cardReferences = Array.isArray(c.references) && c.references.length
+    ? c.references
+    : (c.reference ? [{name:c.reference,url:c.referenceUrl,note:c.referenceNote}] : []);
+  const referenceHtml = cardReferences.length ? `
     <details class="card-reference">
-      <summary>Reference: ${c.reference}</summary>
+      <summary>${cardReferences.length === 1 ? "Reference" : "References"} (${cardReferences.length})</summary>
       <div class="reference-details">
-        <p>${c.referenceNote || ""}</p>
-        ${c.referenceUrl ? `<a href="${c.referenceUrl}" target="_blank" rel="noopener noreferrer">Read the guideline ↗</a>` : ""}
+        ${cardReferences.map((reference,index) => `
+          <div class="reference-item">
+            <p><strong>${reference.name || `Reference ${index+1}`}</strong></p>
+            ${reference.note ? `<p>${reference.note}</p>` : ""}
+            ${reference.url ? `<a href="${reference.url}" target="_blank" rel="noopener noreferrer">Open reference ↗</a>` : ""}
+          </div>
+        `).join("")}
       </div>
     </details>
   ` : "";
