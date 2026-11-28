@@ -291,6 +291,22 @@ async function initialiseSupabaseAuth(){
     setAuthStatus("Account sign-in is temporarily unavailable. Local progress saving still works.");
     return;
   }
+  $("google-signin").addEventListener("click",async()=>{
+    const button=$("google-signin");
+    button.disabled=true;
+    setAuthStatus("Redirecting to Google…");
+    try{
+      const {error}=await supabaseClient.auth.signInWithOAuth({
+        provider:"google",
+        options:{redirectTo:window.location.href.split("#")[0]}
+      });
+      if(error)throw error;
+    }catch(error){
+      console.error("Google sign-in failed:",error);
+      setAuthStatus("Google sign-in couldn't be started. Please try email sign-in or try again later.");
+      button.disabled=false;
+    }
+  });
   $("auth-form").addEventListener("submit",async event=>{
     event.preventDefault();
     const email=$("auth-email").value.trim();
