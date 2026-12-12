@@ -220,3 +220,6 @@ main{min-height:65vh}.view{display:none}.view.active{display:block}.hero{positio
 .extended-answer-toggle:hover{text-decoration:underline}
 .extended-answer-content{margin-top:8px;padding:12px 14px;background:#fff;border:1px solid #dce7df;border-radius:8px;line-height:1.6}
 .extended-answer-content strong{color:var(--forest)}
+
+/* Case studies */
+.case-stem{margin:0 0 22px}.case-question{font-weight:700;color:var(--forest);font-size:15px;margin:0 0 14px}.case-ref{display:block;margin-top:8px;font-size:11px;color:var(--muted)}.case-ref a{color:inherit}

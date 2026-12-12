@@ -20,6 +20,7 @@
       <button class="nav-link active" data-view="home">Home</button>
       <button class="nav-link" data-view="cards">Flashcards</button>
       <button class="nav-link" data-view="quiz">Quiz</button>
+      <button class="nav-link" data-view="cases">Case studies</button>
       <button class="nav-link" data-view="progress">My progress</button>
       <button class="nav-link" data-view="resources">Useful resources</button>
       <button class="nav-link" data-view="signposting">Patient signposting</button>
@@ -117,6 +118,16 @@
       </div>
     </section>
 
+    <section id="cases-view" class="view">
+      <div class="page-heading"><p class="eyebrow">Apply your knowledge</p><h1>Case studies</h1><p id="cases-description">Short patient scenarios that build clinical reasoning step by step.</p></div>
+      <div class="quiz-shell">
+        <div class="quiz-top"><span class="tag" id="case-tag">Case study</span><span id="case-progress"></span></div>
+        <div class="quiz-progress"><span id="case-progress-bar"></span></div>
+        <div id="case-content"></div>
+      </div>
+      <p class="local-note">Case studies are fictional and for learning only. They are drafts awaiting clinical review and do not replace current guidance or local policy.</p>
+    </section>
+
     <section id="progress-view" class="view">
       <div class="page-heading"><p class="eyebrow">Your learning space</p><h1>My progress</h1><p>A simple overview of your revision on this device.</p></div>
       <div class="stats-grid">
@@ -190,6 +201,7 @@
   <footer class="site-footer"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img" focusable="false"><path d="M10 8h9.5c8.2 0 13.5 5 13.5 12s-5.3 12-13.5 12H10V8Zm6 5v14h3.2c5 0 7.8-2.6 7.8-7s-2.8-7-7.8-7H16Z" fill="currentColor"/><path d="M25.5 8.5c4.8-.2 7.2-2.2 8.2-5.2 1.1 4.8-1.2 9.2-6.4 10.1-1.6.3-3.2-.1-4.3-.9.5-1.8 1.2-3.1 2.5-4Z" fill="#b7e8a7" stroke="#b7e8a7" stroke-width=".5"/></svg></span><strong>A Deck of Dietetics</strong></div><p>Independent educational revision resource. Not a substitute for clinical guidance, local policies or professional judgement.</p><span>First version · Free learning resource</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cards.js"></script>
+  <script src="scenarios.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

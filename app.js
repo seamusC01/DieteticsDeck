@@ -243,7 +243,7 @@ function renderResources(){
 }
 $("resource-search").addEventListener("input",renderResources);
 $("resource-category").addEventListener("change",renderResources);
-function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name+"-view"));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="progress")renderProgress();if(name==="cards")renderCard();if(name==="signposting")renderSignposting();}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name+"-view"));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="progress")renderProgress();if(name==="cards")renderCard();if(name==="signposting")renderSignposting();if(name==="cases")startCases();}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();showView("home");window.scrollTo({top:0,behavior:"smooth"});}));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="cards")startRevision();else showView(b.dataset.go);}));
@@ -455,3 +455,57 @@ $("reset-progress").addEventListener("click",()=>{if(confirm("Reset all revision
 $("level-toggle").addEventListener("click",()=>{const panel=$("level-options"),button=$("level-toggle"),expanded=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!expanded));panel.classList.toggle("collapsed",expanded);button.innerHTML=expanded?'Show levels <span aria-hidden="true">⌄</span>':'Hide levels <span aria-hidden="true">⌃</span>';});
 document.querySelectorAll("[data-level]").forEach(button=>button.addEventListener("click",()=>{const level=button.dataset.level;if(selectedLevels.includes(level)){if(selectedLevels.length===1)return;selectedLevels=selectedLevels.filter(item=>item!==level);}else{selectedLevels=[...selectedLevels,level];}document.querySelectorAll("[data-level]").forEach(option=>{const selected=selectedLevels.includes(option.dataset.level);option.classList.toggle("selected",selected);option.setAttribute("aria-pressed",String(selected));});const labels=selectedLevels.map(item=>quizLevels[item].label);$("level-selection-note").textContent="Selected: "+labels.join(" + ")+". Your flashcards and quiz questions will include both selected levels.";filterCards();startQuiz();}));
 buildTopics();filterCards();startQuiz();renderResources();renderSignposting();initialiseSupabaseAuth();
+
+
+/* ---------- Case studies ---------- */
+const caseLevelLabels={fresh:"Fresh student",placement:"Preparing for placement",band5:"Band 5 dietitian"};
+let caseOrder=[],caseIndex=0,caseStep=0,caseScore=0,caseTotal=0,caseAnswered=false;
+function startCases(){
+  caseOrder=scenarios.filter(s=>selectedLevels.includes(s.level)).sort(()=>Math.random()-.5);
+  caseTotal=caseOrder.reduce((n,s)=>n+s.steps.length,0);
+  caseIndex=0;caseStep=0;caseScore=0;caseAnswered=false;
+  $("cases-description").textContent=caseOrder.length?`${caseOrder.length} case${caseOrder.length===1?"":"s"} at your selected level${selectedLevels.length>1?"s":""}.`:"No case studies at your selected level yet.";
+  renderCase();
+}
+function renderCase(){
+  const box=$("case-content");
+  if(!caseOrder.length){
+    $("case-tag").textContent="Case study";$("case-progress").textContent="";$("case-progress-bar").style.width="0%";
+    box.innerHTML='<p class="local-note">There are no case studies for the level you selected yet. Try choosing another level on the home page.</p>';
+    return;
+  }
+  if(caseIndex>=caseOrder.length){
+    $("case-progress").textContent="Complete";$("case-progress-bar").style.width="100%";
+    box.innerHTML=`<div class="quiz-result"><p class="eyebrow">SESSION COMPLETE</p><h2 class="quiz-question">You answered ${caseScore} of ${caseTotal} questions correctly</h2><p class="local-note">Revisit the explanations, then try the flashcards on any topic that felt uncertain.</p><button class="button primary" id="retry-cases">Try the cases again</button></div>`;
+    $("retry-cases").addEventListener("click",startCases);
+    return;
+  }
+  const s=caseOrder[caseIndex],step=s.steps[caseStep];
+  $("case-tag").textContent=caseLevelLabels[s.level]||s.level;
+  $("case-progress").textContent=`Case ${caseIndex+1} of ${caseOrder.length} · Question ${caseStep+1} of ${s.steps.length}`;
+  $("case-progress-bar").style.width=`${(caseIndex+caseStep/s.steps.length)/caseOrder.length*100}%`;
+  box.innerHTML=`<p class="eyebrow">${s.topic}</p><h2 class="quiz-question">${s.title}</h2>
+    <div class="answer case-stem"><p>${s.stem}</p></div>
+    <p class="case-question">${step.q}</p>
+    <div class="option-list">${step.opts.map((o,i)=>`<button class="option" data-case-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+    <div id="case-feedback"></div>
+    <div class="quiz-actions"><span class="local-note">Score: ${caseScore}/${caseTotal}</span><button class="button primary hidden" id="case-next"></button></div>`;
+  document.querySelectorAll("[data-case-option]").forEach(b=>b.addEventListener("click",()=>answerCase(Number(b.dataset.caseOption))));
+}
+function answerCase(choice){
+  if(caseAnswered)return;
+  caseAnswered=true;
+  const s=caseOrder[caseIndex],step=s.steps[caseStep],correct=choice===step.correct;
+  if(correct)caseScore++;
+  document.querySelectorAll("[data-case-option]").forEach((b,i)=>{b.disabled=true;if(i===step.correct)b.classList.add("correct");else if(i===choice)b.classList.add("incorrect");});
+  const lastStep=caseStep===s.steps.length-1;
+  const ref=lastStep&&s.reference?`<span class="case-ref">Source: ${s.referenceUrl?`<a href="${s.referenceUrl}" target="_blank" rel="noopener noreferrer">${s.reference}</a>`:s.reference}</span>`:"";
+  $("case-feedback").innerHTML=`<div class="feedback"><strong>${correct?"Correct.":"Not quite."}</strong> ${step.why}${ref}</div>`;
+  const next=$("case-next");
+  next.textContent=!lastStep?"Next question →":(caseIndex===caseOrder.length-1?"See results":"Next case →");
+  next.classList.remove("hidden");
+  next.addEventListener("click",()=>{
+    if(lastStep){caseIndex++;caseStep=0;}else{caseStep++;}
+    caseAnswered=false;renderCase();
+  });
+}
