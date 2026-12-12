@@ -223,3 +223,38 @@ main{min-height:65vh}.view{display:none}.view.active{display:block}.hero{positio
 
 /* Case studies */
 .case-stem{margin:0 0 22px}.case-question{font-weight:700;color:var(--forest);font-size:15px;margin:0 0 14px}.case-ref{display:block;margin-top:8px;font-size:11px;color:var(--muted)}.case-ref a{color:inherit}
+
+/* Topic style options: classic (original), soft, clean */
+.topic-style-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 18px}
+.topic-style-bar>span{font-size:12px;color:var(--muted)}
+.style-switch{display:inline-flex;gap:2px;padding:3px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.style-switch button{border:0;background:transparent;border-radius:8px;padding:7px 13px;font:inherit;font-size:12px;font-weight:650;color:var(--forest);cursor:pointer}
+.style-switch button:hover{background:var(--mint)}
+.style-switch button[aria-pressed="true"]{background:var(--forest);color:#fff}
+.style-switch button:focus-visible{outline:2px solid var(--forest-2);outline-offset:2px}
+
+.topic-grid:is([data-style="soft"],[data-style="clean"]){grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:none}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card{--t-bg:#edf4ef;--t-fg:#173f38;color:#173f38;filter:none;text-align:left;box-shadow:none}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:hover{filter:none;transform:translateY(-2px)}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:focus-visible{outline:2px solid var(--forest-2);outline-offset:2px}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:is([data-topic="Nutrition"],[data-topic="Vitamins and minerals"]){--t-bg:#e3f0e6;--t-fg:#2f6b4a}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:is([data-topic="Biochemistry"],[data-topic="Medicines"]){--t-bg:#e2ecf3;--t-fg:#2f5d82}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:is([data-topic="Renal"],[data-topic="Liver"],[data-topic="Digestive tract"],[data-topic="Gastro"]){--t-bg:#f4ecdc;--t-fg:#7a5c24}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card:is([data-topic="Diabetes"],[data-topic="Nutrition support"],[data-topic="Eating disorders"]){--t-bg:#ece6f3;--t-fg:#684f87}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card .topic-icon svg{width:18px;height:18px;display:block}
+.topic-grid:is([data-style="soft"],[data-style="clean"]) .topic-card strong{display:block;color:#173f38;font-weight:700;letter-spacing:-.01em}
+
+.topic-grid[data-style="soft"] .topic-card{background:var(--t-bg);border:1px solid rgba(23,63,56,.14);border-radius:14px;min-height:112px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.topic-grid[data-style="soft"] .topic-card:hover{border:1px solid rgba(23,63,56,.14);box-shadow:0 10px 24px rgba(23,63,56,.10)}
+.topic-grid[data-style="soft"] .topic-card .topic-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#fff;color:var(--t-fg);margin:0 0 10px}
+.topic-grid[data-style="soft"] .topic-card strong{font-size:15px}
+.topic-grid[data-style="soft"] .topic-card span:last-child{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:#4d625a}
+
+.topic-grid[data-style="clean"] .topic-card{background:#fff;border:1px solid var(--line);border-radius:12px;min-height:64px;padding:12px 14px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.topic-grid[data-style="clean"] .topic-card:hover{border:1px solid #9db7a8;box-shadow:0 8px 20px rgba(23,63,56,.08)}
+.topic-grid[data-style="clean"] .topic-card .topic-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--t-bg);color:var(--t-fg);margin:0}
+.topic-grid[data-style="clean"] .topic-card strong{font-size:14px;line-height:1.25}
+.topic-grid[data-style="clean"] .topic-card span:last-child{display:none}
+
+@media(max-width:760px){.topic-grid:is([data-style="soft"],[data-style="clean"]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:420px){.topic-grid[data-style="soft"]{grid-template-columns:1fr}.topic-grid[data-style="clean"] .topic-card{padding:10px}}

@@ -247,7 +247,7 @@ function showView(name){document.querySelectorAll(".view").forEach(v=>v.classLis
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();showView("home");window.scrollTo({top:0,behavior:"smooth"});}));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="cards")startRevision();else showView(b.dataset.go);}));
-function buildTopics(){const topics=[...new Set(cards.map(c=>c.topic))];$("hero-due").textContent=cards.length;$("hero-topics").textContent=topics.length;const card=t=>`<button class="topic-card topic-${t.toLowerCase().replace(/[^a-z0-9]+/g,"-")}" data-topic="${t}"><span class="topic-icon">${icons[t]||"•"}</span><strong>${t}</strong><span>${descriptions[t]} · ${cards.filter(c=>c.topic===t).length} cards</span></button>`;$("topic-grid").innerHTML=topics.map(card).join("");$("category-filter").innerHTML='<option value="All">All topics</option>'+topics.map(t=>`<option>${t}</option>`).join("");document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{$("category-filter").value=b.dataset.topic;filterCards();showView("cards");}));}
+function buildTopics(){const topics=[...new Set(cards.map(c=>c.topic))];$("hero-due").textContent=cards.length;$("hero-topics").textContent=topics.length;const card=t=>`<button class="topic-card topic-${t.toLowerCase().replace(/[^a-z0-9]+/g,"-")}" data-topic="${t}"><span class="topic-icon">${topicIconMarkup(t)||icons[t]||"•"}</span><strong>${t}</strong><span>${descriptions[t]} · ${cards.filter(c=>c.topic===t).length} cards</span></button>`;$("topic-grid").innerHTML=topics.map(card).join("");$("category-filter").innerHTML='<option value="All">All topics</option>'+topics.map(t=>`<option>${t}</option>`).join("");document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{$("category-filter").value=b.dataset.topic;filterCards();showView("cards");}));}
 function filterCards(){
   const term=$("search-input").value.toLowerCase(),topic=$("category-filter").value;
   currentCards=cards.filter(c=>selectedLevels.includes(c.level)&&(topic==="All"||c.topic===topic)&&(`${c.q} ${c.a} ${c.topic}`).toLowerCase().includes(term)&&(!dueOnly||(progress[c.id]?.due&&new Date(progress[c.id].due).getTime()<=Date.now())));
@@ -509,3 +509,37 @@ function answerCase(choice){
     caseAnswered=false;renderCase();
   });
 }
+
+
+/* ---------- Topic card style switcher ---------- */
+// Icons from Lucide (https://lucide.dev), ISC licence.
+function topicIconMarkup(topic){
+  const paths={
+    "Medicines":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\"/> <path d=\"m8.5 8.5 7 7\"/>",
+    "Renal":"<path d=\"M10.165 6.598C9.954 7.478 9.64 8.36 9 9s-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402\"/> <path d=\"M5.341 10.62a4 4 0 1 0 5.279-5.28\"/>",
+    "Biochemistry":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/> <path d=\"M6.453 15h11.094\"/> <path d=\"M8.5 2h7\"/>",
+    "Nutrition":"<path d=\"M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4\"/> <path d=\"M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z\"/> <path d=\"M7 21h10\"/> <path d=\"M9.85 6.907A3.5 3.5 0 0 0 5.05 12\"/>",
+    "Nutrition support":"<path d=\"M11 2v2\"/> <path d=\"M5 2v2\"/> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/> <path d=\"M8 15a6 6 0 0 0 12 0v-3\"/> <circle cx=\"20\" cy=\"10\" r=\"2\"/>",
+    "Diabetes":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\"/>",
+    "Liver":"<path d=\"M9 2v17.5A2.5 2.5 0 0 1 6.5 22 2.5 2.5 0 0 1 4 19.5V2\"/> <path d=\"M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.5-2.5V2\"/> <path d=\"M3 2h7\"/> <path d=\"M14 2h7\"/> <path d=\"M9 16H4\"/> <path d=\"M20 16h-5\"/>",
+    "Digestive tract":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/> <path d=\"M7 2v20\"/> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>",
+    "Vitamins and minerals":"<path d=\"M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04z\"/> <path d=\"M19.65 15.66A8 8 0 0 1 8.35 4.34\"/> <path d=\"m14 10-5.5 5.5\"/> <path d=\"M14 17.85V10H6.15\"/>",
+    "Gastro":"<path d=\"M2 22 16 8\"/> <path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/> <path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/> <path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/> <path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>",
+    "Eating disorders":"<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\"/>"
+  };
+  const body=paths[topic];
+  return body?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`:"";
+}
+const TOPIC_STYLE_KEY="dietetics-deck-topic-style",TOPIC_STYLES=["classic","soft","clean"];
+function getTopicStyle(){
+  try{const saved=localStorage.getItem(TOPIC_STYLE_KEY);return TOPIC_STYLES.includes(saved)?saved:"classic";}
+  catch{return "classic";}
+}
+function setTopicStyle(style,remember=true){
+  if(!TOPIC_STYLES.includes(style))style="classic";
+  $("topic-grid").dataset.style=style;
+  document.querySelectorAll("[data-topic-style]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topicStyle===style)));
+  if(remember){try{localStorage.setItem(TOPIC_STYLE_KEY,style);}catch{}}
+}
+document.querySelectorAll("[data-topic-style]").forEach(b=>b.addEventListener("click",()=>setTopicStyle(b.dataset.topicStyle)));
+setTopicStyle(getTopicStyle(),false);

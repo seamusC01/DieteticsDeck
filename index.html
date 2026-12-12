@@ -66,7 +66,15 @@
           <div><p class="eyebrow">Explore the library</p><h2>Choose a topic</h2></div>
           <button class="text-button" data-go="cards">View all cards →</button>
         </div>
-        <div class="topic-grid" id="topic-grid"></div>
+        <div class="topic-style-bar" role="group" aria-label="Topic card style">
+          <span>Topic style</span>
+          <div class="style-switch">
+            <button type="button" data-topic-style="classic" aria-pressed="true">Classic</button>
+            <button type="button" data-topic-style="soft" aria-pressed="false">Soft</button>
+            <button type="button" data-topic-style="clean" aria-pressed="false">Clean</button>
+          </div>
+        </div>
+        <div class="topic-grid" id="topic-grid" data-style="classic"></div>
       </section>
 
       <section class="section-block how-section">
