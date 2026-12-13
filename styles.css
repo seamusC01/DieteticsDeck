@@ -258,3 +258,20 @@ main{min-height:65vh}.view{display:none}.view.active{display:block}.hero{positio
 
 @media(max-width:760px){.topic-grid:is([data-style="soft"],[data-style="clean"]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:420px){.topic-grid[data-style="soft"]{grid-template-columns:1fr}.topic-grid[data-style="clean"] .topic-card{padding:10px}}
+
+/* Review line, report link, About page */
+.card-review-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #dce7df;font-size:11px;color:#63736b}
+.card-review-line .report-link{color:#397761;font-weight:700;text-decoration:underline;margin-left:auto}
+.about-panel{padding:24px 28px}
+.about-panel h2{font-size:20px;letter-spacing:-.02em;color:var(--forest);margin:0 0 12px}
+.about-panel p,.about-panel li{font-size:14px;line-height:1.7;color:#40554c}
+.about-panel p{margin:0 0 12px}
+.about-panel p:last-child{margin-bottom:0}
+.about-panel ul{margin:0;padding-left:20px}
+.about-panel li{margin-bottom:8px}
+.about-panel a:not(.button){color:#397761;font-weight:600}
+.about-panel a.button{display:inline-block;text-decoration:none}
+.footer-links{margin:12px auto 8px}
+.footer-links a,.footer-link{color:#d7e5dc;font:inherit;font-size:11px;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.footer-links a:hover,.footer-link:hover{color:#fff}
+@media(max-width:760px){.about-panel{padding:20px}}

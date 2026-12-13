@@ -1,49 +1,66 @@
-# A Deck of Dietetics — first version
+# A Deck of Dietetics
 
-A free, public, static revision website built with HTML, CSS and vanilla JavaScript. No account or server is required.
+A free, public, static revision website built with HTML, CSS and vanilla JavaScript. No account is needed to use it.
 
-## Included in this first version
+## What's included
 
-- Responsive homepage and topic navigation
-- Searchable flashcards with reveal-answer interaction
-- Four self-rating buttons (Again, Hard, Good, Easy)
-- Basic review interval scheduling
-- Five-question multiple-choice quiz with explanations
-- Progress summary by topic
-- Browser-local progress storage (`localStorage`)
+- Searchable flashcards with a reveal-answer interaction and four self-rating buttons (Again, Hard, Good, Easy)
+- Simple review interval scheduling, so harder cards come back sooner
+- Quick multiple-choice quizzes and multi-step case studies, by learning level
+- Progress summary by topic, saved in the browser (`localStorage`), with optional email or Google sign-in to sync between devices (Supabase)
+- Useful resources and patient signposting pages
+- Topic card styles (Classic, Soft, Clean) and an About page
 
-## Publish with GitHub Pages
+## Files
 
-1. Create a GitHub account if you do not already have one.
-2. Create a **public** repository, for example `dietetics-deck`.
-3. Upload `index.html`, `styles.css`, `app.js` and `README.md` to the repository's root.
-4. Open the repository's **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select the `main` branch and `/ (root)` folder, then save.
-7. GitHub Pages will provide the public website URL after deployment.
+- `index.html`: page structure
+- `styles.css`: styling
+- `app.js`: site logic
+- `cards.js`: the flashcards
+- `scenarios.js`: the case studies
 
 ## Editing the cards
 
-Open `app.js`. The `cards` array at the top contains the flashcards. Each card has:
-- `id`: unique short identifier
+Open `cards.js`. Each card is an object in the `cards` array. Fields:
+
+- `id`: unique short identifier (for example `REN03`)
+- `level`: `fresh`, `placement` or `band5`
 - `topic`: category name
 - `q`: question
 - `a`: answer/explanation
-- `hint`: optional prompt shown before revealing
+- `extendedAnswer`: optional extra detail, shown under "More detail"
+- `reference`, `referenceUrl`, `referenceNote`: the source, a link to it, and a note such as "Date accessed: 15th November 2026"
+- `lastReviewed`: optional, for example `"2026-11"` or `"2026-11-23"`. Shown on the card as "Last reviewed November 2026"
+- `reviewedBy`: optional, for example `"Jane Smith, RD"`. Shown after the review date
 
-The quiz questions are in the `quizItems` array.
+Example:
 
-## Important limitations in this prototype
+```js
+{id:"REN03",level:"band5",topic:"Renal",q:"Why should potassium advice be individualised in CKD?",a:"...",reference:"NICE ...",referenceUrl:"https://...",referenceNote:"Date accessed: 15th November 2026",lastReviewed:"2026-12",reviewedBy:"Name, RD"},
+```
 
-- Progress is saved only in the visitor's current browser and device. It is not synced across devices.
-- The review intervals are a simple prototype, not a validated implementation of the full Anki algorithm.
-- The sample cards are educational prompts, not clinical advice. Clinical content should be checked against current authoritative guidance, dated, and reviewed before public release.
-- There is no user-submitted content, account system, analytics or backend.
+Only add `lastReviewed` once someone has actually checked the card against its source, and only add `reviewedBy` for a named reviewer who agreed to be named.
 
-## Suggested next steps
+## How cards are written and reviewed
 
-1. Agree the final name and visual identity.
-2. Fact-check and expand the starter card library.
-3. Add source references and last-reviewed dates to every clinical card.
-4. Improve accessibility and test on mobile devices.
-5. Consider optional accounts and cross-device sync only if users request them.
+- Cards are written in the author's own words from UK sources where possible (NICE, BNF, NHS, patient charities).
+- Each card should focus on one idea and, where possible, cite its source with the date it was accessed.
+- "Date accessed" means when the author looked at the source. "Last reviewed" means when the card's content was checked against it, and by whom if a reviewer is named.
+- The author is a dietetics student. Cards are not clinically reviewed unless the card says so.
+
+## Reporting a mistake
+
+Each flashcard has a "Report a mistake" link, and the About page and footer have a feedback link. By default these open a new GitHub issue with the card details filled in. To receive reports by email instead, set `FEEDBACK_EMAIL` near the bottom of `app.js`.
+
+## Publish with GitHub Pages
+
+1. Create a public repository.
+2. Upload the site files to the repository's root as individual files (not a zip).
+3. Open **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+
+## Important limitations
+
+- Progress is saved in the visitor's browser unless they sign in to sync.
+- The review intervals are a simple scheduler, not a validated implementation of the full Anki algorithm.
+- Content is educational and not clinical advice. Check current guidance, local policies and professional judgement.
+- Topic icons are from [Lucide](https://lucide.dev) (ISC licence).

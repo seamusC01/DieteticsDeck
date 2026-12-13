@@ -1,4 +1,8 @@
 // Dietetics Deck application logic
+// Feedback settings (used by the "Report a mistake" links). Keep these near the top so they exist before the page first renders.
+// To receive reports by email instead of through GitHub, put an address here, e.g. "you@example.com".
+const FEEDBACK_EMAIL="";
+const FEEDBACK_ISSUES_URL="https://github.com/seamusC01/DieteticsDeck/issues/new";
 const quizLevels = {
 fresh:{label:"Fresh student",items:[
 {q:"Which nutrient is the body's main preferred source of energy?",opts:["Carbohydrate","Vitamin C","Calcium","Water"],correct:0,why:"Carbohydrate is an important energy source and is broken down into glucose and other simple sugars."},
@@ -344,7 +348,10 @@ function renderCard(){
       <div class="extended-answer-content hidden">${c.extendedAnswer}</div>
     </div>
   ` : "";
-  $("card-answer").innerHTML=`<div class="answer-content">${c.a}</div>${extendedHtml}${referenceHtml}`;
+  const reviewText=c.lastReviewed?`Last reviewed ${formatReviewDate(c.lastReviewed)}${c.reviewedBy?` by ${c.reviewedBy}`:""}`:"";
+  const reportUrl=reportMistakeUrl(c);
+  const reviewHtml=`<div class="card-review-line">${reviewText?`<span>${reviewText}</span>`:"<span></span>"}<a class="report-link" href="${reportUrl}"${reportUrl.startsWith("http")?' target="_blank" rel="noopener noreferrer"':""}>Report a mistake</a></div>`;
+  $("card-answer").innerHTML=`<div class="answer-content">${c.a}</div>${extendedHtml}${referenceHtml}${reviewHtml}`;
 
   $("card-kind").textContent=answerVisible?"ANSWER":"QUESTION";
   $("card-answer").classList.toggle("hidden",!answerVisible);
@@ -543,3 +550,34 @@ function setTopicStyle(style,remember=true){
 }
 document.querySelectorAll("[data-topic-style]").forEach(b=>b.addEventListener("click",()=>setTopicStyle(b.dataset.topicStyle)));
 setTopicStyle(getTopicStyle(),false);
+
+
+/* ---------- Feedback, review dates and About page ---------- */
+function reportMistakeUrl(card){
+  const subject=card?`Possible mistake on card ${card.id}`:"Feedback on A Deck of Dietetics";
+  const body=card
+    ?`Card: ${card.id} (${card.topic})\nQuestion: ${card.q}\n\nWhat looks wrong or out of date?\n\n\nSuggested correction or source (optional):\n\n\n(Please do not include any patient information.)`
+    :`What would you like to tell us?\n\n\n(Please do not include any patient information.)`;
+  const query=`subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if(FEEDBACK_EMAIL)return `mailto:${FEEDBACK_EMAIL}?${query}`;
+  return `${FEEDBACK_ISSUES_URL}?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+// Accepts "2026-11" or "2026-11-23" and shows "November 2026" or "23 November 2026".
+function formatReviewDate(value){
+  const match=/^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(value).trim());
+  if(!match)return String(value);
+  const [,year,month,day]=match;
+  const date=new Date(Date.UTC(Number(year),Number(month)-1,Number(day||1)));
+  if(Number.isNaN(date.getTime())||date.getUTCMonth()!==Number(month)-1)return String(value);
+  return date.toLocaleDateString("en-GB",day?{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}:{month:"long",year:"numeric",timeZone:"UTC"});
+}
+function setFeedbackLink(id){
+  const link=$(id);
+  if(!link)return;
+  const url=reportMistakeUrl(null);
+  link.href=url;
+  if(!url.startsWith("http"))link.removeAttribute("target");
+}
+setFeedbackLink("about-feedback");
+setFeedbackLink("footer-feedback");
+document.querySelectorAll("[data-about-link]").forEach(b=>b.addEventListener("click",()=>{showView("about");window.scrollTo({top:0,behavior:"smooth"});}));

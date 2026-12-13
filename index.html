@@ -24,6 +24,7 @@
       <button class="nav-link" data-view="progress">My progress</button>
       <button class="nav-link" data-view="resources">Useful resources</button>
       <button class="nav-link" data-view="signposting">Patient signposting</button>
+      <button class="nav-link" data-view="about">About</button>
     </nav>
   </header>
 
@@ -136,6 +137,57 @@
       <p class="local-note">Case studies are fictional and for learning only. They are drafts awaiting clinical review and do not replace current guidance or local policy.</p>
     </section>
 
+    <section id="about-view" class="view">
+      <div class="page-heading"><p class="eyebrow">About</p><h1>About A Deck of Dietetics</h1><p>A free, independent revision resource for dietetics students and learners.</p></div>
+
+      <article class="progress-panel about-panel">
+        <h2>What this is</h2>
+        <p>A Deck of Dietetics is a set of flashcards, quizzes and short case studies for dietetics revision. It uses active recall: you try to answer before you see the explanation, and the cards you find difficult come back sooner.</p>
+        <p>It is an independent learning resource. It is not affiliated with, or endorsed by, any university, NHS organisation or professional body.</p>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>How the cards are written</h2>
+        <ul>
+          <li>Each card is written in the author's own words, using UK sources where possible, such as NICE guidance, the BNF, NHS pages and patient charities.</li>
+          <li>Cards are short and focus on one idea, so they work for quick recall. They are not a replacement for lectures, textbooks or placement learning.</li>
+          <li>Where a card has a source, you can find it under <strong>Reference</strong> once you reveal the answer, along with the date the source was accessed. Not every card has a reference yet, and adding them is ongoing.</li>
+          <li>Cards are grouped by level: Fresh student, Preparing for placement, and Band 5 dietitian (coming soon).</li>
+          <li>The case studies are fictional scenarios written for learning. They simplify real practice.</li>
+        </ul>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>Dates and review status</h2>
+        <ul>
+          <li><strong>Date accessed</strong> is when the author last looked at the source.</li>
+          <li><strong>Last reviewed</strong> is when the content of a card was last checked against its source. If a reviewer is named, they checked it too.</li>
+        </ul>
+        <p>This resource is written by a dietetics student. Cards have not had a full clinical review by a registered dietitian unless the card says so. Guidance changes over time, so always check the current version of any guidance before you rely on it.</p>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>Limits of this resource</h2>
+        <p>Nothing here is clinical advice, and it does not replace current guidance, local policies or professional judgement. Patient signposting links are starting points for conversations, not personalised treatment plans. Content is mainly UK-focused.</p>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>Your data</h2>
+        <p>You don't need an account. Your revision progress is saved in your browser, on your device. If you choose to sign in, your email address and flashcard progress are stored with our provider, Supabase, so they can sync between your devices. The site doesn't use adverts or analytics tools.</p>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>Spotted a mistake?</h2>
+        <p>If a card looks wrong or out of date, please tell us. You can also report a mistake from any flashcard after you reveal the answer. Please never include patient information in a report. If you report through GitHub, your report is public.</p>
+        <p><a class="button secondary" id="about-feedback" href="#" target="_blank" rel="noopener noreferrer">Send feedback</a></p>
+      </article>
+
+      <article class="progress-panel about-panel">
+        <h2>Credits</h2>
+        <p>Topic icons are from <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (ISC licence). The code for this site is on <a href="https://github.com/seamusC01/DieteticsDeck" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </article>
+    </section>
+
     <section id="progress-view" class="view">
       <div class="page-heading"><p class="eyebrow">Your learning space</p><h1>My progress</h1><p>A simple overview of your revision on this device.</p></div>
       <div class="stats-grid">
@@ -206,7 +258,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img" focusable="false"><path d="M10 8h9.5c8.2 0 13.5 5 13.5 12s-5.3 12-13.5 12H10V8Zm6 5v14h3.2c5 0 7.8-2.6 7.8-7s-2.8-7-7.8-7H16Z" fill="currentColor"/><path d="M25.5 8.5c4.8-.2 7.2-2.2 8.2-5.2 1.1 4.8-1.2 9.2-6.4 10.1-1.6.3-3.2-.1-4.3-.9.5-1.8 1.2-3.1 2.5-4Z" fill="#b7e8a7" stroke="#b7e8a7" stroke-width=".5"/></svg></span><strong>A Deck of Dietetics</strong></div><p>Independent educational revision resource. Not a substitute for clinical guidance, local policies or professional judgement.</p><span>First version · Free learning resource</span></footer>
+  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img" focusable="false"><path d="M10 8h9.5c8.2 0 13.5 5 13.5 12s-5.3 12-13.5 12H10V8Zm6 5v14h3.2c5 0 7.8-2.6 7.8-7s-2.8-7-7.8-7H16Z" fill="currentColor"/><path d="M25.5 8.5c4.8-.2 7.2-2.2 8.2-5.2 1.1 4.8-1.2 9.2-6.4 10.1-1.6.3-3.2-.1-4.3-.9.5-1.8 1.2-3.1 2.5-4Z" fill="#b7e8a7" stroke="#b7e8a7" stroke-width=".5"/></svg></span><strong>A Deck of Dietetics</strong></div><p>Independent educational revision resource. Not a substitute for clinical guidance, local policies or professional judgement.</p><p class="footer-links"><button type="button" class="footer-link" data-about-link>About and how cards are written</button><span aria-hidden="true"> · </span><a id="footer-feedback" href="#" target="_blank" rel="noopener noreferrer">Report a mistake</a></p><span>First version · Free learning resource</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cards.js"></script>
   <script src="scenarios.js"></script>
